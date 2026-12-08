@@ -13,6 +13,7 @@ tools_board-builds: \
 		board-build-i2c_tools \
 		board-build-dosfstools \
 		board-build-exfatprogs \
+		board-build-cifs_utils \
 		board-build-nftables \
 		board-build-mtd_utils \
 		board-build-dropbear
@@ -35,6 +36,7 @@ tools_board-clean:
 	$(MAKE) -C $(SYSDRV_DIR)/tools/board/i2c-tools distclean
 	$(MAKE) -C $(SYSDRV_DIR)/tools/board/dosfstools distclean
 	$(MAKE) -C $(SYSDRV_DIR)/tools/board/exfatprogs distclean
+	$(MAKE) -C $(SYSDRV_DIR)/tools/board/cifs-utils distclean
 	$(MAKE) -C $(SYSDRV_DIR)/tools/board/nftables distclean
 
 board-build-toolkits:
@@ -120,3 +122,6 @@ endif
 
 board-build-dropbear:
 	$(MAKE) -C $(SYSDRV_DIR)/tools/board/dropbear;
+
+board-build-cifs_utils:
+	$(MAKE) -C $(SYSDRV_DIR)/tools/board/cifs-utils
