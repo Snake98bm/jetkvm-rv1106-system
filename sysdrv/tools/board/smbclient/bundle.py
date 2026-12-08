@@ -37,6 +37,8 @@ def extract_deb(path):
                 os.remove(tmp)
 
 for line in open(os.path.join(here, "debs.sha256")):
+    if not line.strip() or line.startswith("#"):
+        continue
     sha, rel = line.split()
     deb = os.path.join(work, os.path.basename(rel))
     if not os.path.exists(deb):
